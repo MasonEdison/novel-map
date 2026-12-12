@@ -1,0 +1,139 @@
+﻿.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* 弹层背后的上一层地图：压暗、不可点 */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 4vh 3vw;
+}
+
+.backdrop > * {
+  width: min(90vw, calc((100vh - 120px) * 16 / 9));
+  filter: blur(1.5px);
+}
+
+/* 只有一层地图时的整页视图 */
+.root {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 16px 24px 14px;
+}
+
+.rootHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.headRight {
+  margin-left: auto;
+  align-self: center;
+}
+
+.world {
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.sep {
+  color: var(--fg-mute);
+}
+
+.nodeName {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+}
+
+.nodeSub {
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  color: var(--fg-mute);
+}
+
+.stageWrap {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+/* 地图吃掉 header 与 footer 之外的全部高度：
+   预留 = 上下 padding 30 + header 约 28 + 两个 gap 20 + footer 约 44 ≈ 124 */
+.stageWrap > * {
+  width: min(100%, calc((100vh - 124px) * 16 / 9));
+}
+
+.rootFoot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.bio {
+  max-width: 900px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--fg-dim);
+  text-align: justify;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chips {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.chip {
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--fg-dim);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 11px;
+  white-space: nowrap;
+}
+
+.topRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.homeBtn {
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--fg-dim);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease);
+}
+
+.homeBtn:hover {
+  color: var(--accent-warm);
+  border-color: var(--line-strong);
+}

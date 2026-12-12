@@ -1,0 +1,36 @@
+.nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sep {
+  color: var(--fg-mute);
+  margin: 0 8px;
+}
+
+.link {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: var(--fg-dim);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: color var(--dur) var(--ease);
+}
+
+.link:hover {
+  color: var(--accent-warm);
+}
+
+.current {
+  color: var(--fg);
+}

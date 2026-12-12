@@ -1,0 +1,135 @@
+/* 图标型热点：悬停 = 描边光晕 + 轻微放大 + 名字标签浮出 */
+.icon {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  transition: transform var(--dur) var(--ease);
+}
+
+.icon:hover {
+  transform: translate(-50%, -50%) scale(1.06);
+  z-index: 3;
+}
+
+.ring {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(240, 230, 210, 0.34);
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.icon:hover .ring,
+.icon:focus-visible .ring {
+  border-color: var(--accent-warm);
+  box-shadow: var(--glow);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-warm);
+  box-shadow:
+    0 0 0 3px rgba(240, 230, 210, 0.16),
+    0 0 14px rgba(240, 230, 210, 0.75);
+}
+
+.label {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 50%;
+  transform: translate(-50%, -4px);
+  white-space: nowrap;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent-warm);
+  background: rgba(6, 8, 9, 0.78);
+  border: 1px solid rgba(240, 230, 210, 0.2);
+  padding: 2px 9px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.icon:hover .label,
+.icon:focus-visible .label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 区域型热点：图上圈一块 */
+.region {
+  position: absolute;
+  padding: 0;
+  border: 1px dashed rgba(240, 230, 210, 0.2);
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease),
+    background var(--dur) var(--ease);
+}
+
+.region:hover,
+.region:focus-visible {
+  border: 1px solid var(--accent-warm);
+  background: rgba(240, 230, 210, 0.04);
+  box-shadow:
+    inset 0 0 40px rgba(240, 230, 210, 0.14),
+    0 0 24px rgba(240, 230, 210, 0.3);
+  z-index: 2;
+}
+
+.regionLabel {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--accent-warm);
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.region:hover .regionLabel,
+.region:focus-visible .regionLabel {
+  opacity: 1;
+}
+
+/* ---------- 调试模式（?debug=1）：标签常驻并显示坐标 ---------- */
+.icon[data-force] .label,
+.region[data-force] .regionLabel {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.icon[data-force] .ring {
+  border-color: rgba(240, 230, 210, 0.7);
+}
+
+.region[data-force] {
+  border-color: rgba(240, 230, 210, 0.55);
+  background: rgba(240, 230, 210, 0.05);
+}
+
+.coord {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  opacity: 0.75;
+  margin-left: 4px;
+}

@@ -1,0 +1,377 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 4vh 3vw;
+  background: rgba(3, 4, 6, 0.72);
+  backdrop-filter: blur(3px);
+  animation: fade var(--dur-slow) var(--ease);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  /* 行高约束 + 卡片定高 400：立绘 300×400 = 3:4，与 card-carousel 那版一致 */
+  grid-template-rows: minmax(0, 1fr);
+  width: min(900px, 92vw);
+  height: min(400px, 86vh);
+  max-height: 88vh;
+  background: var(--bg-elev);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  animation: rise var(--dur-slow) var(--ease);
+  position: relative;
+}
+
+
+.portraitWrap {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #05070a;
+  border-right: 1px solid var(--line);
+}
+
+/* 绝对定位铺满：栏多高就填多高，永远裁切、绝不拉伸 */
+.portrait {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* 高度随内容；超过 500px 就在栏内滚动，卡片不再被撑高 */
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 24px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+}
+
+.close {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: none;
+  color: var(--fg-dim);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--accent-warm);
+  border-color: var(--line-strong);
+}
+
+.bio {
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--fg-dim);
+  white-space: pre-line;
+  text-align: justify;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px 16px;
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.fields dt {
+  color: var(--fg-mute);
+  letter-spacing: 0.1em;
+}
+
+.fields dd {
+  margin: 0;
+  color: var(--fg);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tag {
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  background: rgba(127, 212, 193, 0.09);
+  border: 1px solid rgba(127, 212, 193, 0.2);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.status_alive {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--danger-low);
+  border: 1px solid rgba(79, 179, 165, 0.4);
+  border-radius: 4px;
+  padding: 0 6px;
+  line-height: 17px;
+}
+
+.status_missing {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--danger-mid);
+  border: 1px solid rgba(212, 162, 79, 0.4);
+  border-radius: 4px;
+  padding: 0 6px;
+  line-height: 17px;
+}
+
+.status_dead {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--danger-high);
+  border: 1px solid rgba(196, 85, 63, 0.45);
+  border-radius: 4px;
+  padding: 0 6px;
+  line-height: 17px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 标签：紧跟在简介下面 */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+/* 出场章节：卡片最下方的折叠区 */
+.events {
+  margin-top: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.eventsToggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 3px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--fg-dim);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  transition: color var(--dur) var(--ease);
+}
+
+.eventsToggle:hover {
+  color: var(--accent-warm);
+}
+
+.eventsCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0;
+  color: var(--accent);
+}
+
+.chevron {
+  margin-left: auto;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--fg-mute);
+  transition: transform var(--dur) var(--ease);
+}
+
+.chevron[data-open='true'] {
+  transform: rotate(180deg);
+}
+
+.eventsEmpty {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--fg-mute);
+}
+
+.eventsList {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.event {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 2px 12px;
+  padding-left: 11px;
+  border-left: 1px solid var(--line);
+}
+
+.eventTime {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0;
+  color: var(--fg-mute);
+  white-space: nowrap;
+  padding-top: 1px;
+}
+
+.eventHead {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.eventChapter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.eventTitle {
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+
+.eventText {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--fg-dim);
+  text-align: justify;
+}
+
+/* ---- 多图轮播 ---- */
+.nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  background: rgba(6, 8, 10, 0.55);
+  backdrop-filter: blur(6px);
+  color: var(--fg);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.nav:hover {
+  background: rgba(6, 8, 10, 0.8);
+  border-color: var(--accent-warm);
+  color: var(--accent-warm);
+}
+
+.navPrev {
+  left: 10px;
+}
+
+.navNext {
+  right: 10px;
+}
+
+.counter {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  background: rgba(6, 8, 10, 0.6);
+  border-radius: 999px;
+  padding: 1px 9px;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+.dot[data-active='true'] {
+  background: var(--accent-warm);
+  transform: scale(1.3);
+}

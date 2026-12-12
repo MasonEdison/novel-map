@@ -1,0 +1,42 @@
+:root {
+  color-scheme: dark;
+
+  /* 底色：深色电影感 */
+  --bg: #08090b;
+  --bg-elev: #11141a;
+  --bg-elev-2: #171b23;
+  --scrim: rgba(5, 6, 8, 0.86);
+
+  /* 文字 */
+  --fg: #e8e6e3;
+  --fg-dim: #8a8f99;
+  --fg-mute: #5b616c;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* 强调：青 + 暖白 */
+  --accent: #7fd4c1;
+  --accent-warm: #f0e6d2;
+
+  /* 危险度配色 */
+  --danger-low: #4fb3a5;
+  --danger-mid: #d4a24f;
+  --danger-high: #c4553f;
+
+  /* 光晕（悬停用） */
+  --glow: 0 0 0 1.5px var(--accent-warm), 0 0 22px rgba(240, 230, 210, 0.5);
+  --glow-soft: 0 0 18px rgba(240, 230, 210, 0.28);
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --dur: 180ms;
+  --dur-slow: 260ms;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --shadow-card: 0 40px 100px rgba(0, 0, 0, 0.75), 0 0 0 1px var(--line);
+
+  --font:
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', system-ui,
+    -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}

@@ -1,0 +1,14 @@
+﻿node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+npm-debug.log*
+
+# 本地工作区（不入库）
+.shots
+.gen
+__pycache__/
+*.pyc
+
+# 工作产物已移到 D:\Code\novel-map-assets\ （AI 原图、参考脸、废弃稿）
