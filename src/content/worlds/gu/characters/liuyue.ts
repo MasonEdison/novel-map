@@ -24,7 +24,7 @@ const character = {
   firstChapter: 1,
   relation: '贴身侍女',
   status: 'alive',
-  weight: 80,
+  weight: 80
 } satisfies Character;
 
 export default character;
